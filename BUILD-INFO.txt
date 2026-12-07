@@ -1,0 +1,61 @@
+FreshStrike Dedicated Server builds
+===================================
+
+Windows x86 (32-bit)
+  File:      FreshStrike-Dedicated-win32.zip
+  SHA-256:   39DB9890C1DCEC7D6FF5FF01FCD11E782E70A7EB8F8E209F655B18E08F2CD661
+  Engine:    freshstrike.exe (PE i386), branded with the FreshStrike icon and
+             version information, banner "FreshStrike"
+             freshstrike.exe SHA-256 1DA6034C263A2CBD2ECBF0E4FCAB1717603DB5228B9BE8393343947BBA1E615F
+  Runtime:   filesystem_stdio.dll, libc++.dll, libunwind.dll,
+             libwinpthread-1.dll (all i386)
+  Game lib:  cstrike\dlls\mp.dll (32-bit Counter-Strike 1.6)
+  Protocol:  A2S replies with 250 (FreshStrike)
+  Clients:   Original Xash3D 0.21 clients join by IP (modern protocol 49 is
+             unchanged) and get a "[Xash3D]" prefix in their player name.
+             GoldSource 1.6 PC clients cannot use this server: a GoldSource
+             core (HLDS/ReHLDS) is required for protocol 48 clients.
+  Verified:  server started with de_dust2 on Windows, UDP query answered
+             protocol 250
+
+Linux i386 (32-bit)
+  Files:     FreshStrike-Dedicated-linux-i386.tar.gz
+             FreshStrike-Dedicated-linux-i386.zip
+  SHA-256:   B8FCE1C888728E4A9EC7F2D433713CBAAC7D56A75B363EBD768998FF3A0F29C5
+             DCD7775F2ACF80E88A25C20E59C933DE259636E94E30671922AEE0FF8F03E9E2
+  Engine:    freshstrike (ELF32, Intel 80386), banner "FreshStrike"
+  Runtime:   filesystem_stdio.so (ELF32)
+  Game lib:  cstrike/dlls/cs.so (32-bit Counter-Strike 1.6)
+  Protocol:  250 (FreshStrike)
+  Clients:   Original Xash3D 0.21 clients join by IP (modern protocol 49 is
+             unchanged) and get a "[Xash3D]" prefix in their player name.
+             GoldSource 1.6 PC clients cannot use this server: a GoldSource
+             core (HLDS/ReHLDS) is required for protocol 48 clients.
+  Requires:  glibc 2.34+ (Ubuntu 22.04+, Debian 12+),
+             libc6:i386 and libstdc++6:i386 on 64-bit systems
+  Built by:  GitHub Actions, .github/workflows/dedicated.yml
+             (fs-private repo, branch freshstrike-master)
+
+Both builds
+  - Register with the FreshStrike master over HTTPS and appear in the
+    FreshStrike tab of Find Servers.
+  - Support fs_public_addr for playit.gg / Tailscale / VPS addresses, so
+    no port forwarding is needed when a tunnel is used.
+  - Ship start-server scripts, a check script, README and the logo.
+  - Old xash.exe / xash3d binaries are replaced by freshstrike.
+
+Android client APK (shipped with these servers)
+  File:      fs-private\FreshStrike1.6\app\build\outputs\apk\git\release\app-git-release.apk
+  Bytes:     98,086,933
+  SHA-256:   7B0C31BCD1DEDDC54C3E6D54BAB5C836F367EF5335975112B2693FBDD570A5BC
+  mainui:    libmenu_android_arm64.so 7,768,232 B
+             libmenu_android_armv7l.so 6,311,760 B
+             No [GoldSource] / [Xash3D] server-name tags in the browser.
+  Engine:    libxash.so arm64 11,220,288 B, armv7 8,997,280 B
+             (fs=1 connect marker, [Xash3D] player tag on the server side)
+
+Source
+  Engine:    venomxtreme-cs/xash3d-fwgs (private fork), master
+             commit with "FreshStrike: protocol 250, dedicated branding and
+             master registration" plus the Linux desktop build fix.
+  Packaging: venomxtreme-cs/FreshStrike1.6-private, dedicated/ directory.
